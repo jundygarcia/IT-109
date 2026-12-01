@@ -9,6 +9,8 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
+app.use('/api/auth', require('./routes/authRoutes'));
+
 app.get('/api/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
