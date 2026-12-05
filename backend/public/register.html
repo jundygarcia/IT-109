@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSync - Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Create account</h1>
+    <p class="sub">Residents only</p>
+    <form id="registerForm">
+      <label for="full_name">Full name</label>
+      <input id="full_name" type="text" required minlength="2" maxlength="100">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email">
+      <label for="password">Password (min 8 characters)</label>
+      <input id="password" type="password" required minlength="8" autocomplete="new-password">
+      <label for="barangay">Barangay</label>
+      <select id="barangay">
+        <option value="">Select your barangay</option>
+      </select>
+      <button type="submit">Register</button>
+      <p id="message" class="message" role="alert"></p>
+    </form>
+    <p class="sub">Already have an account? <a href="/index.html">Log in</a></p>
+  </main>
+  <script src="/js/register.js"></script>
+</body>
+</html>
