@@ -12,6 +12,11 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/barangays', require('./routes/barangayRoutes'));
+app.use('/api/schedules', require('./routes/scheduleRoutes'));
+app.use('/api/tracking', require('./routes/trackingRoutes'));
+app.use('/api/cleanup-events', require('./routes/cleanupRoutes'));
+app.use('/api/cleanup-signups', require('./routes/cleanupSignupRoutes'));
+app.use('/api/notifications', require('./routes/notificationRoutes'));
 
 app.get('/api/health', async (req, res) => {
   try {
