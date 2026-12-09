@@ -14,6 +14,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/barangays', require('./routes/barangayRoutes'));
+app.use('/api/analytics', require('./routes/analyticsRoutes'));
 
 app.get('/api/health', async (req, res) => {
   try {
