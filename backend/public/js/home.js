@@ -29,7 +29,7 @@ fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
       // { label: 'Cleanup events', href: '/cleanups.html' }
     ],
     collector: [
-      // { label: 'My collection schedule', href: '/schedules.html' }
+          { label: 'Open Collector Dashboard', href: '/collector.html' }
     ],
     admin: []
   };

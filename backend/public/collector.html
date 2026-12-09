@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSync - Collector Dashboard</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/collector.css">
+</head>
+<body class="collector-body">
+
+  <header class="collector-header">
+    <div>
+      <h1>EcoSync Collector Dashboard</h1>
+      <p id="collectorName">Welcome, Collector</p>
+    </div>
+
+    <div class="header-actions">
+      <a href="/home.html">Home</a>
+      <button id="refreshBtn" type="button">Refresh</button>
+      <button id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="collector-container">
+
+    <p id="message" class="message" role="alert"></p>
+
+    <section class="collector-stats">
+
+      <div class="stat-card">
+        <h3>Assigned Collections</h3>
+        <p id="totalCollections">0</p>
+      </div>
+
+      <div class="stat-card pending">
+        <h3>Pending</h3>
+        <p id="pendingCount">0</p>
+      </div>
+
+      <div class="stat-card ongoing">
+        <h3>Ongoing</h3>
+        <p id="ongoingCount">0</p>
+      </div>
+
+      <div class="stat-card collected">
+        <h3>Collected</h3>
+        <p id="collectedCount">0</p>
+      </div>
+
+    </section>
+
+    <section class="collector-panel">
+      <h2>My Collection Schedules</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Barangay</th>
+              <th>Day</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleRows">
+            <tr>
+              <td colspan="4">Loading schedules...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="collector-panel">
+      <h2>Collection Tracking</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Barangay</th>
+              <th>Status</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="trackingRows">
+            <tr>
+              <td colspan="5">Loading tracking records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p id="updated" class="updated"></p>
+
+  </main>
+
+  <script src="/js/collector.js"></script>
+</body>
+</html>
