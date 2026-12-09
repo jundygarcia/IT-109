@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSync - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <h1>EcoSync Dashboard</h1>
+    <div>
+      <a href="/home.html">Home</a>
+      <a href="/admin.html">Admin</a>
+      <button id="refreshBtn" type="button" class="small">Refresh</button>
+      <button id="logoutBtn" type="button" class="small">Log out</button>
+    </div>
+  </header>
+
+  <p id="message" class="message" role="alert"></p>
+
+  <section class="cards">
+    <div class="stat">
+      <span class="stat-label">Total users</span>
+      <span id="totalUsers" class="stat-value">-</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Active users</span>
+      <span id="activeUsers" class="stat-value">-</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Barangays</span>
+      <span id="totalBarangays" class="stat-value">-</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Active users by role</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th>Total</th><th>Share</th></tr></thead>
+        <tbody id="roleRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Residents per barangay</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Barangay</th><th>Residents</th><th>Share</th></tr></thead>
+        <tbody id="barangayRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p id="updated" class="updated"></p>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
