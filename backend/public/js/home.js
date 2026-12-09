@@ -21,6 +21,27 @@ fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
   document.getElementById('adminLink').hidden = false;
   document.getElementById('dashboardLink').hidden = false;
 }
+
+    // Links shown to each role. Ivan and Hector add their pages here.
+  const MENU = {
+    resident: [
+      // { label: 'Report illegal dumping', href: '/dumping.html' },
+      // { label: 'Cleanup events', href: '/cleanups.html' }
+    ],
+    collector: [
+      // { label: 'My collection schedule', href: '/schedules.html' }
+    ],
+    admin: []
+  };
+
+  const navLinks = document.getElementById('navLinks');
+  (MENU[user.role] || []).forEach((item) => {
+    const a = document.createElement('a');
+    a.className = 'link-btn';
+    a.href = item.href;
+    a.textContent = item.label;
+    navLinks.append(a);
+  });
   })
   .catch(goToLogin);
 
