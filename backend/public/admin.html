@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSync - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <h1>EcoSync Admin</h1>
+    <div>
+      <a href="/home.html">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <button id="logoutBtn" type="button" class="small">Log out</button>
+    </div>
+  </header>
+
+  <p id="message" class="message" role="alert"></p>
+
+  <section class="panel">
+    <h2>Barangays</h2>
+    <form id="barangayForm" class="inline-form">
+      <input id="barangayName" type="text" placeholder="Barangay name" required minlength="2" maxlength="100">
+      <button type="submit">Add barangay</button>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Actions</th></tr></thead>
+        <tbody id="barangayRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Users</h2>
+    <form id="userForm" class="inline-form">
+      <input id="uName" type="text" placeholder="Full name" required minlength="2" maxlength="100">
+      <input id="uEmail" type="email" placeholder="Email" required>
+      <input id="uPassword" type="password" placeholder="Password (min 8)" required minlength="8">
+      <select id="uRole">
+        <option value="resident">resident</option>
+        <option value="collector">collector</option>
+        <option value="admin">admin</option>
+      </select>
+      <select id="uBarangay"><option value="">No barangay</option></select>
+      <button type="submit">Add user</button>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Barangay</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
