@@ -17,6 +17,7 @@ fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
     document.getElementById('welcome').textContent = `Welcome, ${user.full_name}`;
     document.getElementById('email').textContent = user.email;
     document.getElementById('role').textContent = user.role;
+    if (user.role === 'admin') document.getElementById('adminLink').hidden = false;
   })
   .catch(goToLogin);
 
