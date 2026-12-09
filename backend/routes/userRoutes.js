@@ -21,7 +21,11 @@ router.get('/:id', param('id').isInt(), validate, c.getOne);
 router.post('/', [
   body('full_name').trim().isLength({ min: 2, max: 100 }).escape(),
   body('email').isEmail().normalizeEmail(),
-  body('password').isLength({ min: 8 }),
+  body('password')
+  .isLength({ min: 8, max: 72 })
+  .matches(/[A-Za-z]/)
+  .matches(/\d/)
+  .withMessage('Password must be 8 to 72 characters with letters and numbers'),
   body('role').isIn(ROLES),
   body('barangay_id').optional().isInt()
 ], validate, c.create);
