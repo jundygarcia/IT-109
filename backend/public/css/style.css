@@ -41,3 +41,8 @@ button:hover { background: #1b5e20; }
 .message { margin-top: 0.75rem; min-height: 1.2rem; color: #c62828; }
 .message.ok { color: #2e7d32; }
 .info p { margin: 0.4rem 0; }
+
+.link-btn {
+  display: block; margin-top: 1rem; padding: .6rem; text-align: center;
+  background: #e8f5e9; color: #2e7d32; border-radius: 6px; text-decoration: none;
+}
