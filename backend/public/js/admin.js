@@ -104,6 +104,7 @@ document.getElementById('barangayForm').addEventListener('submit', async (e) => 
 /* ---------- Users ---------- */
 async function loadUsers() {
   const users = await api('/api/users', { headers: authHeaders });
+  document.dispatchEvent(new CustomEvent('usersloaded',{detail:users}));
   const body = document.getElementById('userRows');
   body.replaceChildren();
 

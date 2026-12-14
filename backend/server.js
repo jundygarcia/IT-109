@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({path:require('node:path').resolve(__dirname,'.env'),quiet:true});
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -13,9 +13,9 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
-app.use(helmet());
+app.use(helmet({contentSecurityPolicy:{directives:{scriptSrc:["'self'","https://unpkg.com"],styleSrc:["'self'","https://unpkg.com","'unsafe-inline'"],imgSrc:["'self'","data:","blob:","https://*.tile.openstreetmap.org","https://unpkg.com"]}}}));
 app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000' }));
-app.use(express.json({ limit: '10kb' }));
+app.use((req,res,next) => express.json({limit: /^\/api\/dumping-reports(?:\/\d+)?$/.test(req.path) && ['POST','PUT'].includes(req.method) ? '7mb' : '10kb'})(req,res,next));
 
 // General limit for the whole API
 app.use('/api', rateLimit({
@@ -37,7 +37,7 @@ app.use('/api/cleanup-events', require('./routes/cleanupRoutes'));
 app.use('/api/cleanup-signups', require('./routes/cleanupSignupRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
-// Ivan's and Hector's routes will be added here when their code is merged
+app.use('/api', require('./routes/residentRoutes'));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -60,6 +60,21 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Server error' });
 });
 
-app.listen(process.env.PORT, () =>
-  console.log(`EcoSync API running on port ${process.env.PORT}`)
-);
+
+async function start() {
+  const port = Number(process.env.PORT || 3000);
+  await pool.query('SELECT id FROM users LIMIT 0');
+  const server = app.listen(port, process.env.BIND_HOST || undefined, err => {
+    if (err) {
+      console.error('Server listen failed', err.code);
+      process.exit(1);
+    }
+    console.log('EcoSync API running on port', server.address().port);
+    process.send?.({port:server.address().port});
+    require('./services/reportNotification').startReportNotificationWorker();
+  });
+}
+start().catch(err => {
+  console.error('Check database configuration and schema', err.code);
+  process.exit(1);
+});

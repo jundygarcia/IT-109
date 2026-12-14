@@ -25,7 +25,7 @@ fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
     // Links shown to each role. Ivan and Hector add their pages here.
   const MENU = {
     resident: [
-      // { label: 'Report illegal dumping', href: '/dumping.html' },
+      { label: 'Resident dashboard', href: '/resident.html' },
       // { label: 'Cleanup events', href: '/cleanups.html' }
     ],
     collector: [

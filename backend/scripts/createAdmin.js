@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({path:require('node:path').resolve(__dirname,'../.env'),quiet:true});
 const bcrypt = require('bcrypt');
 const pool = require('../config/db');
 
@@ -10,18 +10,22 @@ const pool = require('../config/db');
   }
   try {
     const hash = await bcrypt.hash(ADMIN_PASSWORD, 10);
-    await pool.query(
+    const result = await pool.query(
       `INSERT INTO users (full_name, email, password_hash, role, is_active)
        VALUES ('System Admin', $1, $2, 'admin', TRUE)
-       ON CONFLICT (email) DO UPDATE
-         SET password_hash = EXCLUDED.password_hash,
-             role = 'admin',
-             is_active = TRUE`,
+       ON CONFLICT (email) DO NOTHING RETURNING id`,
       [ADMIN_EMAIL.toLowerCase(), hash]
     );
-    console.log('Admin ready:', ADMIN_EMAIL.toLowerCase());
+    if (!result.rowCount) {
+      const {rows:[existing]} = await pool.query('SELECT role,is_active,password_hash FROM users WHERE email=$1',[ADMIN_EMAIL.toLowerCase()]);
+      if (existing?.role !== 'admin' || !existing.is_active || !await bcrypt.compare(ADMIN_PASSWORD,existing.password_hash)) {
+        throw Object.assign(new Error(),{code:'ACCOUNT_CONFLICT'});
+      }
+    }
+    console.log('Admin ready');
   } catch (err) {
-    console.error('Failed:', err.message);
+    console.error('Failed:', err.code);
+    process.exitCode = 1;
   }
-  process.exit(0);
+  await pool.end();
 })();

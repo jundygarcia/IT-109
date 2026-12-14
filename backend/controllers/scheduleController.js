@@ -27,6 +27,7 @@ exports.list = async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({message:'Invalid reference'});
     console.error('List schedules error:', err);
     res.status(500).json({ message: 'Failed to retrieve schedules' });
   }
@@ -63,6 +64,7 @@ exports.getOne = async (req, res) => {
 
     res.json(schedule);
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({message:'Invalid reference'});
     console.error('Get schedule error:', err);
     res.status(500).json({ message: 'Failed to retrieve schedule' });
   }
@@ -80,6 +82,12 @@ exports.create = async (req, res) => {
       assigned_collector_id,
       notes
     } = req.body;
+
+    const collector = await pool.query(
+      "SELECT id FROM users WHERE id=$1 AND role='collector' AND is_active",
+      [assigned_collector_id]
+    );
+    if (!collector.rowCount) return res.status(400).json({message:'Choose an active collector'});
 
     const result = await pool.query(
       `INSERT INTO collection_schedules
@@ -103,6 +111,7 @@ exports.create = async (req, res) => {
       schedule: result.rows[0]
     });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({message:'Invalid reference'});
     console.error('Create schedule error:', err);
     res.status(500).json({ message: 'Failed to create schedule' });
   }
@@ -121,8 +130,14 @@ exports.update = async (req, res) => {
       notes
     } = req.body;
 
+    const collector = await pool.query(
+      "SELECT id FROM users WHERE id=$1 AND role='collector' AND is_active",
+      [assigned_collector_id]
+    );
+    if (!collector.rowCount) return res.status(400).json({message:'Choose an active collector'});
+
     const result = await pool.query(
-      `UPDATE collection_schedules
+      `WITH changed AS (UPDATE collection_schedules
        SET route_name = $1,
            collection_day = $2,
            collection_time = $3,
@@ -131,7 +146,11 @@ exports.update = async (req, res) => {
            notes = $6,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $7
-       RETURNING *`,
+       RETURNING *), reassigned AS (
+         UPDATE collection_tracking t SET collector_id=c.assigned_collector_id,
+           updated_at=CURRENT_TIMESTAMP
+         FROM changed c WHERE t.schedule_id=c.id AND t.collector_id<>c.assigned_collector_id
+       ) SELECT * FROM changed`,
       [
         route_name,
         collection_day,
@@ -152,6 +171,7 @@ exports.update = async (req, res) => {
       schedule: result.rows[0]
     });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({message:'Invalid reference'});
     console.error('Update schedule error:', err);
     res.status(500).json({ message: 'Failed to update schedule' });
   }
@@ -174,6 +194,7 @@ exports.remove = async (req, res) => {
 
     res.json({ message: 'Collection schedule deleted successfully' });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({message:'Invalid reference'});
     console.error('Delete schedule error:', err);
     res.status(500).json({ message: 'Failed to delete schedule' });
   }

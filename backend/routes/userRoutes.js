@@ -21,7 +21,7 @@ router.get('/:id', param('id').isInt(), validate, c.getOne);
 router.post('/', [
   body('full_name').trim().isLength({ min: 2, max: 100 }).escape(),
   body('email').isEmail().normalizeEmail(),
-  body('password')
+  body('password').isString().bail().isByteLength({max:72}).hide()
   .isLength({ min: 8, max: 72 })
   .matches(/[A-Za-z]/)
   .matches(/\d/)

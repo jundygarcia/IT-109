@@ -1,0 +1,9 @@
+# Implementation report
+Implemented source: additive migration, report and segregation CRUD, ownership and role checks, status history, private photo transport/storage, geocoding proxy, resident dashboard and admin report view, read-only barangay schedules and existing cleanup signup integration.
+
+Verification: Node syntax checks across all original and new JavaScript files; archive integrity and original-file comparison. Runtime verification blocked: PostgreSQL client/server unavailable; npm offline cache missing packages and online install timed out. No live database, browser, Nominatim, SMTP, Postman or regression execution was verified. No remote repository was modified. Original dependency manifests unchanged. Existing admin, collector, auth, analytics and cleanup controllers/routes unchanged. Existing potential defects remain outside this scope.
+
+Remaining: run full integration and regression tests locally; full image decoding/scanning, report notification integration, government aggregate endpoint and dedicated charts are not implemented. Photo uploads use JSON rather than multipart; map markers cover the current filtered page. No claim of final acceptance until runtime checks pass.
+
+## Follow-up build
+Added full filtered map marker endpoint, government aggregates, resident charts, persistent report notification records and existing email service delivery, stronger structural image checks and mobile layout. No new npm dependencies. Syntax and image unit tests run; npm offline installation fails ENOTCACHED. PostgreSQL, live SMTP, browser and map service verification remain blocked. Email delivery is best-effort after transaction commit; interrupted pending deliveries need manual handling. Base64 remains the upload transport; full decoding and malware scanning are not implemented. This is not a verified production release.

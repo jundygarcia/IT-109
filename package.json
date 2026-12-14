@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "start": "node init && npm --prefix backend start",
+    "test": "npm --prefix backend test",
+    "test:api": "npm --prefix backend run test:api"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",

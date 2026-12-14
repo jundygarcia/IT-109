@@ -27,7 +27,7 @@ const registerLimiter = rateLimit({
 router.post('/register', registerLimiter, [
   body('full_name').trim().isLength({ min: 2, max: 100 }).escape(),
   body('email').isEmail().normalizeEmail(),
-  body('password')
+  body('password').isString().bail().isByteLength({max:72}).hide()
     .isLength({ min: 8, max: 72 })
     .matches(/[A-Za-z]/)
     .matches(/\d/)
@@ -37,7 +37,7 @@ router.post('/register', registerLimiter, [
 
 router.post('/login', loginLimiter, [
   body('email').isEmail().normalizeEmail(),
-  body('password').notEmpty()
+  body('password').isString().bail().isByteLength({max:72}).hide().notEmpty()
 ], validate, login);
 
 router.get('/me', verifyToken, me);

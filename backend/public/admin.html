@@ -12,7 +12,7 @@
     <h1>EcoSync Admin</h1>
     <div>
       <a href="/home.html">Home</a>
-      <a href="/dashboard.html">Dashboard</a>
+      <a href="/dashboard.html">Dashboard</a> <a href="/resident.html">Dumping reports</a>
       <button id="logoutBtn" type="button" class="small">Log out</button>
     </div>
   </header>
@@ -57,6 +57,38 @@
     </div>
   </section>
 
+  <section class="panel">
+    <h2>Collection schedules</h2>
+    <form id="scheduleForm" class="inline-form">
+      <input name="route_name" placeholder="Route name" required minlength="2" maxlength="120">
+      <select name="barangay_id" aria-label="Collection barangay" required></select>
+      <select name="assigned_collector_id" aria-label="Collector" required></select>
+      <select name="collection_day" aria-label="Day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+      <input name="collection_time" type="time" aria-label="Collection time" required>
+      <input name="notes" placeholder="Notes" maxlength="500">
+      <button>Save schedule</button><button type="reset">Clear</button>
+    </form>
+    <p role="status"></p>
+    <div class="table-wrap"><table><thead><tr><th>Route</th><th>Barangay</th><th>When</th><th>Collector</th><th>Tracking</th><th>Actions</th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Community cleanups</h2>
+    <form id="cleanupForm" class="inline-form">
+      <input name="title" placeholder="Event title" maxlength="150" required>
+      <select name="barangay_id" aria-label="Cleanup barangay" required></select>
+      <input name="location" placeholder="Meeting location" maxlength="255" required>
+      <input name="event_date" type="date" aria-label="Event date" required>
+      <input name="start_time" type="time" aria-label="Start time" required>
+      <input name="description" placeholder="Description">
+      <select name="status" aria-label="Event status" disabled><option>scheduled</option><option>completed</option><option>cancelled</option></select>
+      <button>Save cleanup</button><button type="reset">Clear</button>
+    </form>
+    <p role="status"></p>
+    <div class="table-wrap"><table><thead><tr><th>Event</th><th>Location</th><th>When</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead><tbody id="cleanupRows"></tbody></table></div>
+  </section>
+
+  <script src="/js/communityAdmin.js"></script>
   <script src="/js/admin.js"></script>
 </body>
 </html>

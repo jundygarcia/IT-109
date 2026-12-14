@@ -164,11 +164,12 @@ exports.updateStatus = async (req, res) => {
        SET status = $1,
            remarks = $2,
            updated_at = CURRENT_TIMESTAMP
-       WHERE id = $3
+       WHERE id = $3 AND ($4 OR collector_id=$5)
        RETURNING *`,
-      [status, remarks || null, req.params.id]
+      [status, remarks || null, req.params.id, req.user.role === 'admin', req.user.id]
     );
 
+    if (!result.rowCount) return res.status(403).json({message:'Access denied'});
     res.json({
       message: 'Collection status updated successfully',
       tracking: result.rows[0]

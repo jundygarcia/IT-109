@@ -60,7 +60,7 @@ exports.signup = async (req, res) => {
     const eventId = req.params.eventId;
 
     const event = await pool.query(
-      `SELECT id, status FROM cleanup_events WHERE id = $1`,
+      `SELECT id, status, event_date < CURRENT_DATE AS past FROM cleanup_events WHERE id = $1`,
       [eventId]
     );
 
@@ -68,7 +68,7 @@ exports.signup = async (req, res) => {
       return res.status(404).json({ message: 'Cleanup event not found' });
     }
 
-    if (event.rows[0].status !== 'scheduled') {
+    if (event.rows[0].past || event.rows[0].status !== 'scheduled') {
       return res.status(400).json({
         message: 'This cleanup event is not available for registration'
       });

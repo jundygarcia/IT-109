@@ -208,9 +208,7 @@ async function updateStatus(id, status, remarks, button) {
       throw new Error(data.message || 'Failed to update collection.');
     }
 
-    showMessage('Collection status updated successfully.', 'success');
-
-    await loadDashboard();
+    await loadDashboard('Collection status updated successfully.');
 
   } catch (error) {
     showMessage(error.message, 'error');
@@ -236,7 +234,7 @@ function updateSummary(records) {
 }
 
 // Load all dashboard information
-async function loadDashboard() {
+async function loadDashboard(successMessage) {
   try {
     showMessage('Loading dashboard...');
 
@@ -254,7 +252,7 @@ async function loadDashboard() {
     document.getElementById('updated').textContent =
       `Last updated: ${new Date().toLocaleTimeString()}`;
 
-    showMessage('Dashboard loaded successfully.', 'success');
+    showMessage(typeof successMessage === 'string' ? successMessage : 'Dashboard loaded successfully.', 'success');
 
   } catch (error) {
     showMessage(error.message, 'error');

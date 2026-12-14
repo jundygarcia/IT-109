@@ -21,6 +21,7 @@ exports.list = async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({ message: 'Invalid reference' });
     console.error('List cleanup events error:', err);
     res.status(500).json({ message: 'Failed to retrieve cleanup events' });
   }
@@ -51,6 +52,7 @@ exports.getOne = async (req, res) => {
 
     res.json(result.rows[0]);
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({ message: 'Invalid reference' });
     console.error('Get cleanup event error:', err);
     res.status(500).json({ message: 'Failed to retrieve cleanup event' });
   }
@@ -89,6 +91,7 @@ exports.create = async (req, res) => {
       event: result.rows[0]
     });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({ message: 'Invalid reference' });
     console.error('Create cleanup event error:', err);
     res.status(500).json({ message: 'Failed to create cleanup event' });
   }
@@ -140,6 +143,7 @@ exports.update = async (req, res) => {
       event: result.rows[0]
     });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({ message: 'Invalid reference' });
     console.error('Update cleanup event error:', err);
     res.status(500).json({ message: 'Failed to update cleanup event' });
   }
@@ -159,6 +163,7 @@ exports.remove = async (req, res) => {
 
     res.json({ message: 'Cleanup event deleted successfully' });
   } catch (err) {
+    if (err.code === '23503') return res.status(400).json({ message: 'Invalid reference' });
     console.error('Delete cleanup event error:', err);
     res.status(500).json({ message: 'Failed to delete cleanup event' });
   }
