@@ -3,29 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EcoSync - Register</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>Create account - EcoSync</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Create account</h1>
-    <p class="sub">Residents only</p>
-    <form id="registerForm">
-      <label for="full_name">Full name</label>
-      <input id="full_name" type="text" required minlength="2" maxlength="100">
-      <label for="email">Email</label>
-      <input id="email" type="email" required autocomplete="email">
-      <label for="password">Password (min 8 characters)</label>
-      <input id="password" type="password" required minlength="8" autocomplete="new-password">
-      <label for="barangay">Barangay</label>
-      <select id="barangay">
-        <option value="">Select your barangay</option>
-      </select>
-      <button type="submit">Register</button>
-      <p id="message" class="message" role="alert"></p>
-    </form>
-    <p class="sub">Already have an account? <a href="/index.html">Log in</a></p>
-  </main>
+  <div class="auth-wrap">
+    <section class="auth-art">
+      <a class="brand" href="/"><span class="brand-mark" data-icon="leaf"></span><span>EcoSync<small>Waste Management System</small></span></a>
+      <div>
+        <h1>Your voice for a cleaner community.</h1>
+        <div class="auth-points">
+          <div><span data-icon="camera"></span><p>Snap a photo of illegal dumping and send it to your barangay.</p></div>
+          <div><span data-icon="recycle"></span><p>Track how well your household segregates waste.</p></div>
+          <div><span data-icon="hand-heart"></span><p>Join cleanup drives with your neighbours.</p></div>
+        </div>
+      </div>
+      <p class="small">Collector and admin accounts are created by the barangay administrator.</p>
+    </section>
+    <section class="auth-form">
+      <div class="auth-card">
+        <h2>Create a resident account</h2>
+        <p class="muted mt-sm">It only takes a minute.</p>
+        <div id="notice"></div>
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="full_name" class="req">Full name</label>
+            <input id="full_name" name="full_name" type="text" minlength="2" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email" class="req">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password" class="req">Password</label>
+            <input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <span class="hint">At least 8 characters, with letters and numbers.</span>
+          </div>
+          <div class="field">
+            <label for="barangay_id" class="req">Barangay</label>
+            <select id="barangay_id" name="barangay_id" required><option value="">Loading barangays...</option></select>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number (optional)</label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel">
+          </div>
+          <button class="btn" type="submit" id="submitBtn">Create account</button>
+          <p class="small muted">Already registered? <a href="/login.html">Log in</a></p>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/static-icons.js"></script>
   <script src="/js/register.js"></script>
 </body>
 </html>
