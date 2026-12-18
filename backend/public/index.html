@@ -3,23 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EcoSync - Login</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>EcoSync - Waste Management System</title>
+  <meta name="description" content="EcoSync connects residents, garbage collectors and local government for cleaner communities.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
 </head>
-<body>
-  <main class="card">
-    <h1>EcoSync</h1>
-    <p class="sub">Log in to continue</p>
-    <form id="loginForm">
-      <label for="email">Email</label>
-      <input id="email" type="email" required autocomplete="email">
-      <label for="password">Password</label>
-      <input id="password" type="password" required autocomplete="current-password">
-      <button type="submit">Log in</button>
-      <p id="message" class="message" role="alert"></p>
-    </form>
-    <p class="sub">No account? <a href="/register.html">Register</a></p>
+<body class="landing">
+  <header class="landing-nav">
+    <a class="brand" href="/"><span class="brand-mark" data-icon="leaf"></span><span>EcoSync<small>Waste Management System</small></span></a>
+    <nav class="row">
+      <a class="btn ghost" href="#features">Features</a>
+      <a class="btn ghost hide-sm" href="#how">How it works</a>
+      <a class="btn secondary" href="/login.html">Log in</a>
+      <a class="btn" href="/register.html">Join as resident</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><span data-icon="sparkles"></span>IT 109 Final Project</span>
+        <h1>Cleaner barangays start with <span>connected communities.</span></h1>
+        <p class="lead">EcoSync brings residents, garbage collectors and local government officials together in one place:
+          report illegal dumping with a photo and map pin, follow collection schedules in real time, join community cleanups,
+          and give officials the data they need to act.</p>
+        <div class="row">
+          <a class="btn" href="/register.html"><span data-icon="user-plus"></span>Create a resident account</a>
+          <a class="btn secondary" href="/login.html">I already have an account <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-row">
+            <div class="mock-tile"><span class="muted small">Reports resolved</span><b>Tracked</b></div>
+            <div class="mock-tile"><span class="muted small">Collections</span><b>Live status</b></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-tile"><span class="muted small">Segregation</span><b>Compliance</b><div class="bar mt-sm"><span style="width:72%"></span></div></div>
+            <div class="mock-tile"><span class="muted small">Cleanups</span><b>Volunteers</b><div class="bar amber mt-sm"><span style="width:48%"></span></div></div>
+          </div>
+          <div class="mock-tile"><span class="muted small">Illegal dumping hotspots</span><b>Map view for officials</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features">
+      <h2>One platform, three roles</h2>
+      <p class="lead">Each user sees exactly the tools they need. Everything is connected to the same secure database.</p>
+      <div class="grid grid-3">
+        <article class="card feature">
+          <div class="kpi"><span class="kpi-icon" data-icon="house"></span></div>
+          <h3>Residents</h3>
+          <ul>
+            <li>Report illegal dumping with photo, GPS and map pin</li>
+            <li>Follow each report from pending to resolved</li>
+            <li>Log household waste segregation</li>
+            <li>See collection days and live collection status</li>
+            <li>Register for community cleanups</li>
+          </ul>
+        </article>
+        <article class="card feature">
+          <div class="kpi"><span class="kpi-icon blue" data-icon="truck"></span></div>
+          <h3>Garbage collectors</h3>
+          <ul>
+            <li>See assigned routes and schedules</li>
+            <li>Start and complete today's collections</li>
+            <li>Residents are notified automatically</li>
+            <li>Record area segregation checks</li>
+            <li>View reports in served barangays</li>
+          </ul>
+        </article>
+        <article class="card feature">
+          <div class="kpi"><span class="kpi-icon violet" data-icon="building-2"></span></div>
+          <h3>Government officials</h3>
+          <ul>
+            <li>Review and resolve dumping reports</li>
+            <li>Manage users, barangays and schedules</li>
+            <li>Analytics: hotspots, completion and compliance rates</li>
+            <li>Organize cleanups and send announcements</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2>How EcoSync works</h2>
+      <p class="lead">From a resident's report to a cleaner street, every step is recorded.</p>
+      <div class="grid grid-4 steps">
+        <div class="card step"><h3>Report</h3><p class="muted small mt-sm">A resident pins the dumping site on the map and uploads a photo.</p></div>
+        <div class="card step"><h3>Review</h3><p class="muted small mt-sm">The barangay admin reviews it and updates the status.</p></div>
+        <div class="card step"><h3>Act</h3><p class="muted small mt-sm">Collectors and cleanup volunteers clear the area.</p></div>
+        <div class="card step"><h3>Measure</h3><p class="muted small mt-sm">Analytics show hotspots and environmental performance.</p></div>
+      </div>
+    </section>
   </main>
-  <script src="/js/login.js"></script>
+
+  <footer class="landing-foot">
+    <span>EcoSync - Waste Management System &middot; IT 109 Final Project</span>
+    <span>Jundy Tautjo &middot; Ivan Revilla &middot; Hector</span>
+  </footer>
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/static-icons.js"></script>
 </body>
 </html>

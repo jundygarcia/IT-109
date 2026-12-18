@@ -1,52 +1,32 @@
-const form = document.getElementById('registerForm');
-const message = document.getElementById('message');
-const select = document.getElementById('barangay');
+(function () {
+  const { el, api, barangays, showFieldErrors, clearFieldErrors, busy, formData } = window.Eco;
+  const form = document.getElementById('registerForm');
+  const notice = document.getElementById('notice');
+  const select = form.barangay_id;
 
-// Fill the dropdown from the public barangays endpoint
-(async () => {
-  try {
-    const res = await fetch('/api/barangays');
-    const list = await res.json();
-    list.forEach((b) => {
-      const option = document.createElement('option');
-      option.value = b.id;
-      option.textContent = b.name;
-      select.appendChild(option);
+  const show = (type, text) => notice.replaceChildren(el('div', { class: `alert ${type} mt`, role: 'alert' }, text));
+
+  barangays().then((list) => {
+    select.replaceChildren(new Option('Select your barangay', ''), ...list.map((b) => new Option(b.name, b.id)));
+  }).catch(() => {
+    select.replaceChildren(new Option('Could not load barangays', ''));
+    show('error', 'Could not load the list of barangays. Make sure the server and database are running, then refresh.');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearFieldErrors(form);
+    notice.replaceChildren();
+    const body = formData(form);
+    if (!body.phone) delete body.phone;
+    await busy(document.getElementById('submitBtn'), async () => {
+      try {
+        await api('/api/auth/register', { method: 'POST', body, noRedirect: true });
+        location.href = '/login.html?reason=registered';
+      } catch (err) {
+        showFieldErrors(form, err);
+        show('error', err.message);
+      }
     });
-  } catch (err) {
-    message.textContent = 'Could not load barangays';
-  }
+  });
 })();
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  message.className = 'message';
-  message.textContent = '';
-
-  const body = {
-    full_name: document.getElementById('full_name').value,
-    email: document.getElementById('email').value,
-    password: document.getElementById('password').value
-  };
-  if (select.value) body.barangay_id = Number(select.value);
-
-  try {
-    const res = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      message.textContent = data.errors
-        ? data.errors.map((er) => `${er.path}: ${er.msg}`).join(', ')
-        : data.message || 'Registration failed';
-      return;
-    }
-    message.className = 'message ok';
-    message.textContent = 'Account created. Redirecting to login...';
-    setTimeout(() => { window.location.href = '/index.html'; }, 1500);
-  } catch (err) {
-    message.textContent = 'Cannot reach the server';
-  }
-});

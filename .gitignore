@@ -1,3 +1,24 @@
+# Dependencies
 node_modules/
+
+# Secrets - never commit real settings
+!.env.example
+
+# Uploaded photos (user data)
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/reports/
+backend/uploads/reports/*
+!backend/uploads/reports/.gitkeep
+
+# Logs, OS and editor files
+*.log
+
+npm-debug.log*
+.DS_Store
+Thumbs.db
+!.vscode/extensions.json
+
 uploads/
 config.bat
