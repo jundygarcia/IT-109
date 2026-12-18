@@ -1,71 +1,69 @@
 const pool = require('../config/db');
 
-// READ all
+// READ all. Admins also get usage counts for the management table.
 exports.list = async (req, res) => {
-  try {
-    const result = await pool.query('SELECT id, name FROM barangays ORDER BY name');
-    res.json(result.rows);
-  } catch (err) {
-    console.error(err.message);
-    res.status(500).json({ message: 'Server error' });
-  }
+  const result = await pool.query(
+    `SELECT b.id, b.name, b.center_lat, b.center_lng, b.created_at,
+            (SELECT COUNT(*)::int FROM users u WHERE u.barangay_id = b.id AND u.role = 'resident') AS residents,
+            (SELECT COUNT(*)::int FROM dumping_reports r WHERE r.barangay_id = b.id) AS reports,
+            (SELECT COUNT(*)::int FROM collection_schedules s WHERE s.barangay_id = b.id) AS schedules
+     FROM barangays b ORDER BY b.name`
+  );
+  res.json(result.rows);
 };
 
-// READ one
 exports.getOne = async (req, res) => {
-  try {
-    const result = await pool.query('SELECT id, name FROM barangays WHERE id = $1', [req.params.id]);
-    if (!result.rows[0]) return res.status(404).json({ message: 'Barangay not found' });
-    res.json(result.rows[0]);
-  } catch (err) {
-    console.error(err.message);
-    res.status(500).json({ message: 'Server error' });
-  }
+  const result = await pool.query(
+    'SELECT id, name, center_lat, center_lng, created_at FROM barangays WHERE id = $1',
+    [req.params.id]
+  );
+  if (!result.rows[0]) return res.status(404).json({ message: 'Barangay not found' });
+  res.json(result.rows[0]);
 };
 
-// CREATE
 exports.create = async (req, res) => {
+  const { name, center_lat, center_lng } = req.body;
   try {
     const result = await pool.query(
-      'INSERT INTO barangays (name) VALUES ($1) RETURNING id, name',
-      [req.body.name]
+      `INSERT INTO barangays (name, center_lat, center_lng) VALUES ($1, $2, $3)
+       RETURNING id, name, center_lat, center_lng, created_at`,
+      [name, center_lat ?? null, center_lng ?? null]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
     if (err.code === '23505') return res.status(409).json({ message: 'Barangay already exists' });
-    console.error(err.message);
-    res.status(500).json({ message: 'Server error' });
+    throw err;
   }
 };
 
-// UPDATE
 exports.update = async (req, res) => {
+  const { name, center_lat, center_lng } = req.body;
   try {
     const result = await pool.query(
-      'UPDATE barangays SET name = $1 WHERE id = $2 RETURNING id, name',
-      [req.body.name, req.params.id]
+      `UPDATE barangays SET name = $1,
+         center_lat = CASE WHEN $2::boolean THEN $3::numeric ELSE center_lat END,
+         center_lng = CASE WHEN $4::boolean THEN $5::numeric ELSE center_lng END
+       WHERE id = $6 RETURNING id, name, center_lat, center_lng, created_at`,
+      [name, center_lat !== undefined, center_lat ?? null, center_lng !== undefined, center_lng ?? null, req.params.id]
     );
     if (!result.rows[0]) return res.status(404).json({ message: 'Barangay not found' });
     res.json(result.rows[0]);
   } catch (err) {
     if (err.code === '23505') return res.status(409).json({ message: 'Barangay already exists' });
-    console.error(err.message);
-    res.status(500).json({ message: 'Server error' });
+    throw err;
   }
 };
 
-// DELETE
 exports.remove = async (req, res) => {
   try {
     const result = await pool.query('DELETE FROM barangays WHERE id = $1 RETURNING id', [req.params.id]);
     if (!result.rows[0]) return res.status(404).json({ message: 'Barangay not found' });
     res.json({ message: 'Barangay deleted' });
   } catch (err) {
-    // Users (and later reports/schedules) still point to this barangay
+    // Users, reports or schedules still point to this barangay
     if (err.code === '23503') {
-      return res.status(409).json({ message: 'Barangay is in use and cannot be deleted' });
+      return res.status(409).json({ message: 'Barangay is in use (users, reports or schedules) and cannot be deleted' });
     }
-    console.error(err.message);
-    res.status(500).json({ message: 'Server error' });
+    throw err;
   }
 };

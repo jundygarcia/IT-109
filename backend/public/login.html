@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - EcoSync</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <section class="auth-art">
+      <a class="brand" href="/"><span class="brand-mark" data-icon="leaf"></span><span>EcoSync<small>Waste Management System</small></span></a>
+      <div>
+        <h1>Together for cleaner, greener barangays.</h1>
+        <div class="auth-points">
+          <div><span data-icon="map-pin"></span><p>Report illegal dumping with a photo and exact map location.</p></div>
+          <div><span data-icon="truck"></span><p>Know when garbage will be collected, and when it is done.</p></div>
+          <div><span data-icon="chart-column"></span><p>Give officials real data to protect the environment.</p></div>
+        </div>
+      </div>
+      <p class="small">IT 109 Final Project</p>
+    </section>
+    <section class="auth-form">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="muted mt-sm">Log in to your EcoSync account.</p>
+        <div id="notice"></div>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email" class="req">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password" class="req">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn" type="submit" id="submitBtn">Log in</button>
+          <p class="small muted">No account yet? <a href="/register.html">Register as a resident</a></p>
+        </form>
+        <div class="demo-box" id="demoBox">
+          <strong>Demo accounts</strong> <span class="muted">(only after loading the sample data - password <code>EcoSync@2026</code>)</span>
+          <div class="row">
+            <button class="btn sm secondary" type="button" data-demo="resident@ecosync.demo">Resident</button>
+            <button class="btn sm secondary" type="button" data-demo="collector@ecosync.demo">Collector</button>
+            <button class="btn sm secondary" type="button" data-demo="admin@ecosync.demo">Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/static-icons.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
